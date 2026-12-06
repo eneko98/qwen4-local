@@ -1,0 +1,10 @@
+# Model weights are huge and never go in git
+*.gguf
+*.safetensors
+*.bin
+models/
+# Logs and local env
+*.log
+.venv/
+__pycache__/
+.env
