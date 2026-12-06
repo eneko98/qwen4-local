@@ -17,14 +17,14 @@ pip install -r requirements.txt
 
 ```bash
 ./scripts/download.sh   # once, ~44 GB; don't interrupt it, it restarts from zero
-./run.sh                # start the server, wait for the model, open the chat
-./run.sh --think --system "You are a concise assistant."
+./scripts/run.sh                # start the server, wait for the model, open the chat
+./scripts/run.sh --think --system "You are a concise assistant."
 ```
 
 In the chat: `/think on|off`, `/system <text>`, `/reset`, `/exit`. Ctrl+C stops an answer.
-`run.sh` stops the server when you leave, unless it was already running. Server log: `logs/server.log`.
+`scripts/run.sh` stops the server when you leave, unless it was already running. Server log: `logs/server.log`.
 
-Override settings per run: `CPU_MOE=22 CTX=8192 ./run.sh`
+Override settings per run: `CPU_MOE=22 CTX=8192 ./scripts/run.sh`
 
 ## Tuning notes (16 GB VRAM, 25 GB WSL RAM)
 

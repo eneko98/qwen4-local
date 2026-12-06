@@ -1,6 +1,6 @@
 """Terminal chat with the local model served by llama-server.
 
-Usage: python chat.py [--url URL] [--system TEXT] [--think]
+Usage: python scripts/chat.py [--url URL] [--system TEXT] [--think]
 Commands inside the chat: /think on|off, /system <text>, /reset, /exit
 """
 import argparse

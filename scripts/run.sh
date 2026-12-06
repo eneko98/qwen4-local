@@ -2,10 +2,10 @@
 # Start llama-server (if it isn't running), wait until the model is loaded, then open chat.py.
 # When you leave the chat, the server is stopped again, unless it was already running before.
 #
-# Override settings per run, e.g.:  CPU_MOE=22 CTX=8192 ./run.sh --think
-# Arguments after ./run.sh go to chat.py (--think, --system "...").
+# Override settings per run, e.g.:  CPU_MOE=22 CTX=8192 ./scripts/run.sh --think
+# Arguments after run.sh go to chat.py (--think, --system "...").
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."  # repo root, so paths work from any folder
 
 LLAMA=${LLAMA:-$HOME/src/llama.cpp/build/bin}
 MODEL=${MODEL:-$HOME/models/qwen4-35b-a3b-uncensored/Qwen4-35B-A3B-Uncensored-AD-Q5_K_M.gguf}
@@ -38,4 +38,4 @@ else
   echo " ready."
 fi
 
-"$VENV/bin/python" chat.py --url "$URL/v1" "$@"
+"$VENV/bin/python" scripts/chat.py --url "$URL/v1" "$@"
