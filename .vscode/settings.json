@@ -1,0 +1,3 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/qwen-uncensored-exps/bin/python"
+}

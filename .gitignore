@@ -5,6 +5,7 @@
 models/
 # Logs and local env
 *.log
-.venv/
+qwen-uncensored-exps/
 __pycache__/
 .env
+logs/

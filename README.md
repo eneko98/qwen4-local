@@ -5,15 +5,26 @@ Learning to run local LLMs (GGUF + llama.cpp) on an RTX 4080 SUPER under Arch WS
 - **Model:** [AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF), `AD-Q5_K_M` (43.7 GB, mixture-of-experts, ~3B active params per token)
 - **Paths:** models in `~/models/` (never in git), llama.cpp built with CUDA in `~/src/llama.cpp/`
 
+## Setup (once)
+
+```bash
+python -m venv qwen-uncensored-exps
+source qwen-uncensored-exps/bin/activate
+pip install -r requirements.txt
+```
+
 ## Usage
 
 ```bash
 ./scripts/download.sh   # once, ~44 GB; don't interrupt it, it restarts from zero
-./scripts/chat.sh       # chat in the terminal
-./scripts/serve.sh      # web chat + OpenAI-compatible API at http://localhost:8080
+./run.sh                # start the server, wait for the model, open the chat
+./run.sh --think --system "You are a concise assistant."
 ```
 
-Override settings per run: `CPU_MOE=22 CTX=8192 ./scripts/serve.sh`
+In the chat: `/think on|off`, `/system <text>`, `/reset`, `/exit`. Ctrl+C stops an answer.
+`run.sh` stops the server when you leave, unless it was already running. Server log: `logs/server.log`.
+
+Override settings per run: `CPU_MOE=22 CTX=8192 ./run.sh`
 
 ## Tuning notes (16 GB VRAM, 25 GB WSL RAM)
 
